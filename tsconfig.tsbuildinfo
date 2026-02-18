@@ -1,0 +1,1 @@
+{"root":["./src/main.ts","./src/vite-env.d.ts","./src/composables/useweather.ts","./src/config/cities.ts","./src/types/weather.ts","./src/app.vue","./src/components/currentweather.vue","./src/components/errormessage.vue","./src/components/forecastchart.vue","./src/components/forecastsection.vue","./src/components/weatherdetails.vue"],"version":"5.6.3"}
