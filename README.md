@@ -109,8 +109,27 @@ See [docs/TESTING.md](docs/TESTING.md) for comprehensive testing guide, patterns
 See [docs/setup-e2e-tooling.md](docs/setup-e2e-tooling.md) for installing Ollama and Browser-Use. Then start the dev server and run:
 
 ```bash
+# Run all E2E tests (verifies app structure and data display)
 python e2e/weather_app_test.py
 ```
+
+**E2E test coverage:**
+
+- ✅ **App loads**: Weather data displays correctly
+- ✅ **App structure**: All sections present (current, details, forecast, chart)
+- ✅ **Forecast accuracy**: 5-day forecast shows correct format (date, condition, temp range)
+
+**How it works:**
+
+- Tests use Browser-Use LLM agent to interact with real app
+- Agent verifies realistic user interactions (navigating, reading text, checking layouts)
+- Fixture files (e2e/fixtures/) document expected API responses for reference
+- Unit tests cover error scenarios (401, 500, network errors)
+- E2E tests focus on happy path integration with real browser
+
+**Note:** See [docs/TESTING.md](docs/TESTING.md) for detailed testing strategy and fixture structure.
+
+**Note:** Error handling is comprehensively tested in unit tests too. E2E tests verify integration with real browser interaction. See [docs/TESTING.md](docs/TESTING.md) for test coverage details.
 
 ## Specs
 

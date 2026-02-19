@@ -156,6 +156,18 @@ describe("Weather API Module", () => {
         "Weather API: 401",
       );
     });
+
+    it("should throw error on HTTP 500 server error", async () => {
+      import.meta.env.VITE_OPENWEATHER_API_KEY = "test-key";
+      vi.spyOn(global, "fetch").mockResolvedValue({
+        ok: false,
+        status: 500,
+      } as Response);
+
+      await expect(fetchCurrentWeather(61.4978, 23.761)).rejects.toThrow(
+        "Weather API: 500",
+      );
+    });
   });
 
   describe("fetchForecast", () => {
@@ -187,6 +199,18 @@ describe("Weather API Module", () => {
       await fetchForecast(61.4978, 23.761);
 
       expect(fetchSpy).toHaveBeenCalledOnce();
+    });
+
+    it("should throw error on HTTP 500 server error", async () => {
+      import.meta.env.VITE_OPENWEATHER_API_KEY = "test-key";
+      vi.spyOn(global, "fetch").mockResolvedValue({
+        ok: false,
+        status: 500,
+      } as Response);
+
+      await expect(fetchForecast(61.4978, 23.761)).rejects.toThrow(
+        "Forecast API: 500",
+      );
     });
   });
 
